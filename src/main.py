@@ -52,9 +52,10 @@ while running:
         # Keep the basket inside the window
         basket.clamp_ip(screen.get_rect())
 
-        # Make the fruit fall
-        fruit.y += fruit_speed
-        rock.y += rock_speed
+        # Make the fruit fall while increasing speed
+        extra = min(score // 5, 6)
+        fruit.y += fruit_speed + extra
+        rock.y += rock_speed + extra
 
         # Did the basket catch it?
         caught = basket.colliderect(fruit)
