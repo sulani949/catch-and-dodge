@@ -8,7 +8,16 @@ pygame.display.set_caption("Catch and Dodge")
 clock = pygame.time.Clock()
 font = pygame.font.Font(None, 36)
 
-FRUIT_COLOR = (255, 255, 0) 
+# Colors (red, green, blue)
+FRUIT_COLOR = (255, 255, 0)
+WHITE = (255, 255, 255)
+
+# Read the saved high score, or use 0 if there is none (not used yet)
+try:
+    with open("highscore.txt") as file:
+        high_score = int(file.read())
+except (FileNotFoundError, ValueError):
+    high_score = 0
 
 # The basket: x, y, width, height
 basket = pygame.Rect(260, 350, 80, 20)
@@ -23,27 +32,36 @@ rock = pygame.Rect(random.randint(0, 570), -200, 30, 30)
 rock_speed = 5
 
 score = 0
+lives = 3  # The player can be hit 3 times
 game_over = False
+started = False  # False while the start screen is showing
 
 running = True
 while running:
-    # Check if the player closed the window
+    # Check for window closing and key presses
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
         if event.type == pygame.KEYDOWN:
+            # Esc quits at any time
             if event.key == pygame.K_ESCAPE:
                 running = False
-            # Restart, only after game over
-            if event.key in (pygame.K_RETURN, pygame.K_KP_ENTER) and game_over:
-                basket.x = 260
-                fruit.topleft = (random.randint(0, 580), -20)
-                rock.topleft = (random.randint(0, 570), -200)
-                score = 0
-                game_over = False
+            if event.key in (pygame.K_RETURN, pygame.K_KP_ENTER):
+                # Enter starts the game from the start screen
+                if not started:
+                    started = True
+                # Enter restarts the game after game over
+                elif game_over:
+                    basket.x = 260
+                    fruit.topleft = (random.randint(0, 580), -20)
+                    rock.topleft = (random.randint(0, 570), -200)
+                    score = 0
+                    lives = 3
+                    game_over = False
 
-    # Move with the arrow keys while game is not over
-    if not game_over:
+    # Things move only after starting and before game over
+    if started and not game_over:
+        # Move with the arrow keys
         keys = pygame.key.get_pressed()
         if keys[pygame.K_LEFT]:
             basket.x -= speed
@@ -52,12 +70,12 @@ while running:
         # Keep the basket inside the window
         basket.clamp_ip(screen.get_rect())
 
-        # Make the fruit fall while increasing speed
-        extra = min(score // 5, 6)
+        # Fall faster every 10 points, up to a limit of 3 extra
+        extra = min(score // 10, 3)
         fruit.y += fruit_speed + extra
         rock.y += rock_speed + extra
 
-        # Did the basket catch it?
+        # Did the basket catch the fruit?
         caught = basket.colliderect(fruit)
         if caught:
             score += 1
@@ -66,30 +84,46 @@ while running:
         if caught or fruit.top > 400:
             fruit.topleft = (random.randint(0, 580), -20)
 
-        # Hitting a rock ends the game
+        # Hitting a rock costs one life
         if basket.colliderect(rock):
-            game_over = True
+            lives -= 1
+            # Send a new rock, so one rock hits only once
+            rock.topleft = (random.randint(0, 570), -200)
+            # No lives left means game over
+            if lives == 0:
+                game_over = True
 
         # Send a new rock after this one falls past
         if rock.top > 400:
             rock.topleft = (random.randint(0, 570), -30)
 
-    # Draw everything
+    # Clear the screen
     screen.fill((30, 30, 50))
-    pygame.draw.rect(screen, (230, 180, 80), basket)
-    pygame.draw.ellipse(screen, FRUIT_COLOR, fruit)
-    pygame.draw.ellipse(screen, (140, 140, 140), rock)
 
-    # Show the score
-    text = font.render(f"Score: {score}", True, (255, 255, 255))
-    screen.blit(text, (10, 10))
+    if not started:
+        # Draw the start screen, one line at a time
+        lines = ["Catch and Dodge", "Arrows: move   Esc: quit", "Press Enter to start"]
+        for i, line in enumerate(lines):
+            text = font.render(line, True, WHITE)
+            screen.blit(text, text.get_rect(center=(300, 130 + i * 70)))
+    else:
+        # Draw the game objects
+        pygame.draw.rect(screen, (230, 180, 80), basket)
+        pygame.draw.ellipse(screen, FRUIT_COLOR, fruit)
+        pygame.draw.ellipse(screen, (140, 140, 140), rock)
 
-    if game_over:
-        message = font.render("Game Over!\nEnter: restart  Esc: quit", True, (255, 255, 255))
-        screen.blit(message, message.get_rect(center=(300, 200)))
+        # Show the score and the lives left
+        text = font.render(f"Score: {score}   Lives: {lives}", True, WHITE)
+        screen.blit(text, (10, 10))
 
+        # Show the game over message
+        if game_over:
+            message = font.render("Game Over!\nEnter: restart  Esc: quit", True, WHITE)
+            screen.blit(message, message.get_rect(center=(300, 200)))
+
+    # Show the new frame
     pygame.display.flip()
-    
+
     # Run 60 times per second
     clock.tick(60)
 
