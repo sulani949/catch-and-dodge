@@ -1,20 +1,15 @@
 # Progress notes
 
-## Done
+## Version 1.0 features
 
-- Moving basket, falling fruit and rocks, score
-- Esc to quit, Enter to start and restart
-- Gentler speed increase
-- Start screen and three lives
-- Pause with Space
+Basket, five fruits, rocks, lives, high score, speed increase,
+start screen, pause, restart, farm background.
 
-## To add
+## Wrap-up
 
-1. High score (file is read, but not yet saved or shown)
-2. Sounds
-3. Pictures
+Test, screenshot, documentation, Windows .exe, GitHub Release.
 
-## Sharing ideas (not started)
+## Ideas for version 2
 
-- itch.io, Game Jolt, GitHub Releases: downloadable Windows app
-- itch.io, GitHub Pages, Vercel: browser version (needs pygbag changes)
+- Sounds
+- Browser version (pygbag)

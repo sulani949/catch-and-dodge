@@ -1,4 +1,5 @@
 import random
+import sys
 import pygame
 
 # Start Pygame and make a window
@@ -8,17 +9,20 @@ pygame.display.set_caption("Catch and Dodge")
 clock = pygame.time.Clock()
 font = pygame.font.Font(None, 36)
 
+# The .exe unpacks files to a temporary folder; otherwise use this folder
+BASE = getattr(sys, "_MEIPASS", ".")
+
 # Load the pictures
-basket_image = pygame.image.load("assets/basket.png").convert_alpha()
-background = pygame.image.load("assets/farm.png").convert()
+basket_image = pygame.image.load(f"{BASE}/assets/basket.png").convert_alpha()
+background = pygame.image.load(f"{BASE}/assets/farm.png").convert()
 fruit_names = ["apple", "mango", "orange", "watermelon", "banana"]
 
 # Load one picture for each fruit name
-fruit_images = [pygame.image.load(f"assets/{name}.png").convert_alpha() for name in fruit_names]
+fruit_images = [pygame.image.load(f"{BASE}/assets/{name}.png").convert_alpha() for name in fruit_names]
 
 # Pick the first fruit at random
 fruit_image = random.choice(fruit_images)
-rock_image = pygame.image.load("assets/rock.png").convert_alpha()
+rock_image = pygame.image.load(f"{BASE}/assets/rock.png").convert_alpha()
 
 # Colors (red, green, blue)
 FRUIT_COLOR = (255, 255, 0)
