@@ -10,7 +10,14 @@ font = pygame.font.Font(None, 36)
 
 # Load the pictures
 basket_image = pygame.image.load("assets/basket.png").convert_alpha()
-egg_image = pygame.image.load("assets/egg.png").convert_alpha()
+background = pygame.image.load("assets/farm.png").convert()
+fruit_names = ["apple", "mango", "orange", "watermelon", "banana"]
+
+# Load one picture for each fruit name
+fruit_images = [pygame.image.load(f"assets/{name}.png").convert_alpha() for name in fruit_names]
+
+# Pick the first fruit at random
+fruit_image = random.choice(fruit_images)
 rock_image = pygame.image.load("assets/rock.png").convert_alpha()
 
 # Colors (red, green, blue)
@@ -34,7 +41,7 @@ basket = pygame.Rect(260, 350, 80, 30)
 speed = 6
 
 # The fruit starts just above the window, at a random place
-fruit = pygame.Rect(random.randint(0, 580), -20, 20, 26)
+fruit = pygame.Rect(random.randint(0, 580), -20, 30, 30)
 fruit_speed = 4
 
 # The rock starts higher, so it arrives after the fruit
@@ -67,7 +74,8 @@ while running:
                 # Enter restarts the game after game over
                 elif game_over:
                     basket.x = 260
-                    fruit.topleft = (random.randint(0, 580), -20)
+                    fruit.topleft = (random.randint(0, 570), -20)
+                    fruit_image = random.choice(fruit_images)
                     rock.topleft = (random.randint(0, 570), -200)
                     score = 0
                     lives = 3
@@ -98,7 +106,8 @@ while running:
 
         # Send a new fruit if caught or missed
         if caught or fruit.top > 400:
-            fruit.topleft = (random.randint(0, 580), -20)
+            fruit.topleft = (random.randint(0, 570), -20)
+            fruit_image = random.choice(fruit_images)
 
         # Hitting a rock costs one life
         if basket.colliderect(rock):
@@ -115,7 +124,7 @@ while running:
             rock.topleft = (random.randint(0, 570), -30)
 
     # Clear the screen
-    screen.fill((30, 30, 50))
+    screen.blit(background, (0, 0))
 
     if not started:
         # Draw the start screen, one line at a time
@@ -126,9 +135,9 @@ while running:
     else:
         # Draw the game objects
         screen.blit(basket_image, basket)
-        screen.blit(egg_image, fruit)
+        screen.blit(fruit_image, fruit)
         screen.blit(rock_image, rock)
-        
+
         # Show the score and the lives left
         text = font.render(f"Score: {score}   Lives: {lives}   Best: {high_score}", True, WHITE)        
         screen.blit(text, (10, 10))
