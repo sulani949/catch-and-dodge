@@ -12,12 +12,17 @@ font = pygame.font.Font(None, 36)
 FRUIT_COLOR = (255, 255, 0)
 WHITE = (255, 255, 255)
 
-# Read the saved high score, or use 0 if there is none (not used yet)
+# Read the saved high score, or use 0 if there is none
 try:
     with open("highscore.txt") as file:
         high_score = int(file.read())
 except (FileNotFoundError, ValueError):
     high_score = 0
+
+# Write the high score to a file, so it is kept after closing
+def save_high_score():
+    with open("highscore.txt", "w") as file:
+        file.write(str(high_score))
 
 # The basket: x, y, width, height
 basket = pygame.Rect(260, 350, 80, 20)
@@ -83,6 +88,8 @@ while running:
         caught = basket.colliderect(fruit)
         if caught:
             score += 1
+            # Remember the score if it is the best so far
+            high_score = max(high_score, score)
 
         # Send a new fruit if caught or missed
         if caught or fruit.top > 400:
@@ -96,6 +103,7 @@ while running:
             # No lives left means game over
             if lives == 0:
                 game_over = True
+                save_high_score()
 
         # Send a new rock after this one falls past
         if rock.top > 400:
@@ -117,7 +125,7 @@ while running:
         pygame.draw.ellipse(screen, (140, 140, 140), rock)
 
         # Show the score and the lives left
-        text = font.render(f"Score: {score}   Lives: {lives}", True, WHITE)
+        text = font.render(f"Score: {score}   Lives: {lives}   Best: {high_score}", True, WHITE)        
         screen.blit(text, (10, 10))
 
         # Show the pause message
@@ -135,5 +143,8 @@ while running:
 
     # Run 60 times per second
     clock.tick(60)
+
+# Save again in case the player quits in the middle of a game
+save_high_score()
 
 pygame.quit()
