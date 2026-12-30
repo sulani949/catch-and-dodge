@@ -8,6 +8,11 @@ pygame.display.set_caption("Catch and Dodge")
 clock = pygame.time.Clock()
 font = pygame.font.Font(None, 36)
 
+# Load the pictures
+basket_image = pygame.image.load("assets/basket.png").convert_alpha()
+egg_image = pygame.image.load("assets/egg.png").convert_alpha()
+rock_image = pygame.image.load("assets/rock.png").convert_alpha()
+
 # Colors (red, green, blue)
 FRUIT_COLOR = (255, 255, 0)
 WHITE = (255, 255, 255)
@@ -25,11 +30,11 @@ def save_high_score():
         file.write(str(high_score))
 
 # The basket: x, y, width, height
-basket = pygame.Rect(260, 350, 80, 20)
+basket = pygame.Rect(260, 350, 80, 30)
 speed = 6
 
 # The fruit starts just above the window, at a random place
-fruit = pygame.Rect(random.randint(0, 580), -20, 20, 20)
+fruit = pygame.Rect(random.randint(0, 580), -20, 20, 26)
 fruit_speed = 4
 
 # The rock starts higher, so it arrives after the fruit
@@ -120,10 +125,10 @@ while running:
             screen.blit(text, text.get_rect(center=(300, 130 + i * 70)))
     else:
         # Draw the game objects
-        pygame.draw.rect(screen, (230, 180, 80), basket)
-        pygame.draw.ellipse(screen, FRUIT_COLOR, fruit)
-        pygame.draw.ellipse(screen, (140, 140, 140), rock)
-
+        screen.blit(basket_image, basket)
+        screen.blit(egg_image, fruit)
+        screen.blit(rock_image, rock)
+        
         # Show the score and the lives left
         text = font.render(f"Score: {score}   Lives: {lives}   Best: {high_score}", True, WHITE)        
         screen.blit(text, (10, 10))
