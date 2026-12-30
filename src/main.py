@@ -34,6 +34,7 @@ rock_speed = 5
 score = 0
 lives = 3  # The player can be hit 3 times
 game_over = False
+paused = False
 started = False  # False while the start screen is showing
 
 running = True
@@ -43,6 +44,9 @@ while running:
         if event.type == pygame.QUIT:
             running = False
         if event.type == pygame.KEYDOWN:
+            # Space pauses or continues, only during play
+            if event.key == pygame.K_SPACE and started and not game_over:
+                paused = not paused            
             # Esc quits at any time
             if event.key == pygame.K_ESCAPE:
                 running = False
@@ -60,7 +64,7 @@ while running:
                     game_over = False
 
     # Things move only after starting and before game over
-    if started and not game_over:
+    if started and not game_over and not paused:
         # Move with the arrow keys
         keys = pygame.key.get_pressed()
         if keys[pygame.K_LEFT]:
@@ -102,7 +106,7 @@ while running:
 
     if not started:
         # Draw the start screen, one line at a time
-        lines = ["Catch and Dodge", "Arrows: move   Esc: quit", "Press Enter to start"]
+        lines = ["Catch and Dodge", "Arrows: move   Space: pause    Esc: quit", "Press Enter to start"]
         for i, line in enumerate(lines):
             text = font.render(line, True, WHITE)
             screen.blit(text, text.get_rect(center=(300, 130 + i * 70)))
@@ -115,6 +119,11 @@ while running:
         # Show the score and the lives left
         text = font.render(f"Score: {score}   Lives: {lives}", True, WHITE)
         screen.blit(text, (10, 10))
+
+        # Show the pause message
+        if paused:
+            message = font.render("Paused. Press Space to continue", True, WHITE)
+            screen.blit(message, message.get_rect(center=(300, 200)))
 
         # Show the game over message
         if game_over:
