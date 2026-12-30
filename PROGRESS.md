@@ -1,23 +1,20 @@
 # Progress notes
 
-## Built so far
+## Done
 
-- Window and moving basket
-- Falling fruit and score
-- Rocks and game over screen
-- Esc to quit
+- Moving basket, falling fruit and rocks, score
+- Esc to quit, Enter to start and restart
+- Gentler speed increase
+- Start screen and three lives
+- Pause with Space
 
-## Last step given (check that it works and is pushed)
+## To add
 
-- Enter to restart
-- Speed goes up every 5 points (limit +6)
+1. High score (file is read, but not yet saved or shown)
+2. Sounds
+3. Pictures
 
-## To add, one at a time
+## Sharing ideas (not started)
 
-1. Three lives (next)
-2. High score
-3. Start screen
-4. Pause key
-5. Sounds
-6. Pictures
-7. Update README
+- itch.io, Game Jolt, GitHub Releases: downloadable Windows app
+- itch.io, GitHub Pages, Vercel: browser version (needs pygbag changes)

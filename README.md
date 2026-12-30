@@ -2,10 +2,19 @@
 
 A small 2D game made with Python and Pygame. Catch the fruit and dodge the rocks.
 
+## Features
+
+- Start screen
+- Score
+- Three lives
+- Speed increases every 10 points (limit +3)
+- Pause and restart
+
 ## Controls
 
-- Left / Right arrows: move the basket
-- Enter: restart after game over
+- Left / Right arrows (A,D also added): move the basket
+- Space: pause or continue
+- Enter: start, or restart after game over
 - Esc: quit
 
 ## Setup (Windows, Git Bash)
